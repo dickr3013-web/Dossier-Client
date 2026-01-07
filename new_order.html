@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Commande - WeBuy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.2.css"> 
+</head>
+<body class="min-h-screen">
+
+    <header class="bg-white shadow-md p-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="logo">
+                <img src="images/Photos/Group 5.png" alt="Description de l'image">
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-gray-700">Withnelle</span>
+            <a href="settings.html" class="settings-btn" title="Paramètres"> 
+                <i class="fas fa-cog"></i>
+            </a>
+            <button id="logoutButton" class="primary-orange text-white font-semibold py-2 px-4 rounded-lg flex items-center transition duration-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                </svg>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="mb-8">
+            <a href="my account without order.html" class="text-gray-600 hover:text-orange-500 flex items-center text-sm mb-2">
+                &larr; Retour
+            </a>
+            <h1 class="text-2xl font-semibold text-gray-800">Nouvelle commande</h1>
+            <p class="text-gray-500 text-sm">Sélectionnez vos articles et configurez votre commande</p>
+        </div>
+
+        <div id="transport-section" class="bg-white p-6 rounded-xl card-container mb-8">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-truck mr-2 text-orange-500"></i>
+                Comment souhaitez-vous recevoir produits ?
+            </h2>
+            <div id="transportOptions" class="flex space-x-4 justify-start">
+                <button data-mode="Express" data-multiplier="1.5" class="transport-option border-2 border-orange-500 text-orange-500 font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    Avion Express
+                    <div class="text-xs text-gray-500 mt-1">3 - 5 Jours</div>
+                </button>
+                <button data-mode="Normal" data-multiplier="1.0" class="transport-option border border-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition duration-200 hover:border-orange-500">
+                    Avion Normal
+                    <div class="text-xs text-gray-500 mt-1">15 - 20 Jours</div>
+                </button>
+                <button data-mode="Bateau" data-multiplier="0.5" class="transport-option border border-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition duration-200 hover:border-orange-500">
+                    Bateau
+                    <div class="text-xs text-gray-500 mt-1">45 - 50 Jours</div>
+                </button>
+            </div>
+        </div>
+
+        <div id="articles-section" class="bg-white p-6 rounded-xl card-container mb-8">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold text-gray-800 flex items-center">
+                    <i class="fas fa-box-open mr-2 text-orange-500"></i>
+                    Articles sélectionnés
+                </h2>
+                <a href="select_articles.html" id="selectArticlesButton" class="primary-orange text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                    Sélectionner vos articles
+                </a>
+            </div>
+
+            <div id="selection-content">
+                 <div id="article-recap-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    </div>
+
+                <div id="selection-status" class="flex flex-col items-center justify-center p-12 bg-gray-50 rounded-lg border border-dashed border-gray-200 hidden">
+                    <i class="fas fa-cart-plus w-16 h-16 text-gray-300 mb-2"></i>
+                    <p class="text-gray-500">Aucun article sélectionné. Veuillez commencer la sélection.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary-section" class="bg-white p-6 rounded-xl card-container mb-8 border-l-4 border-orange-500">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-receipt mr-2 text-orange-500"></i>
+                Récapitulatif & Total
+            </h2>
+            <div class="grid grid-cols-2 gap-4 text-gray-700">
+                <p>Sous-total Articles (Prix Chine + Transport local) :</p>
+                <p class="text-right font-bold" id="subtotalDisplay">0 FCFA</p>
+                
+                <p>Frais de Transport International (<span id="modeTransportLabel">Express</span>) :</p>
+                <p class="text-right font-bold text-orange-600" id="transportCostDisplay">+ 0 FCFA</p>
+                
+                <p class="col-span-2 border-t pt-2 mt-2 text-xl font-bold">TOTAL ESTIMÉ :</p>
+                <p class="text-right col-span-2 border-t pt-2 mt-2 text-xl font-bold text-orange-700" id="finalTotalDisplay">0 FCFA</p>
+            </div>
+        </div>
+
+
+        <div id="delivery-section" class="bg-white p-6 rounded-xl card-container mb-8">
+            <h2 class="text-lg font-semibold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-map-marker-alt mr-2 text-orange-500"></i>
+                Informations de livraison
+            </h2>
+
+            <form id="orderForm">
+                <div class="mb-4">
+                    <input type="text" id="fullName" name="fullName" placeholder="Nom complet" class="input-light w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" id="city" name="city" placeholder="Ville" class="input-light w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" id="address" name="address" placeholder="Adresse de livraison" class="input-light w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+
+                <div class="mb-6">
+                    <textarea id="notes" name="notes" placeholder="Notes spéciales (Optionnel)" class="input-light w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500" rows="3"></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button type="button" id="cancelButton" class="bg-white border border-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition duration-200 hover:bg-gray-100 flex items-center">
+                        <i class="fas fa-times mr-2"></i> Annuler
+                    </button>
+                    <button type="submit" id="confirmOrderButton" class="primary-orange text-white font-semibold py-3 px-6 rounded-lg transition duration-200 opacity-50 cursor-not-allowed" disabled>
+                        Confirmer la commande
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <footer class="text-center text-xs text-gray-500 mt-10">
+            <p>
+                <a href="#" class="hover:text-orange-500">À propos</a> |
+                <a href="#" class="hover:text-orange-500">FAQ</a> |
+                <a href="#" class="hover:text-orange-500">Comment ça marche</a> |
+                <a href="#" class="hover:text-orange-500">Contact</a>
+            </p>
+            <p class="mt-2">&copy; 2025 WeBuy. Tous droits réservés.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.2.js" defer></script> 
+</body>
+</html>

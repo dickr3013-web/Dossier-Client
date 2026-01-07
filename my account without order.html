@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - WeBuy</title>
+    <link rel="stylesheet" href="style.1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="main-container dashboard-page">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="images/Photos/Group 5.png" alt="Logo" class="logo-img">
+                </div>
+            </div>
+            <div class="user-actions">
+                <span class="username">Withnelle</span>
+                <a href="settings.html" class="settings-btn" title="Paramètres du compte">
+                    <i class="fas fa-cog"></i>
+                </a>
+                <button class="logout-btn primary-btn" onclick="deconnexion()">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <h1 class="greeting centered-greeting">Bonjour, <span class="user-name" id="userNameDisplay"></span></h1>
+
+            <div class="client-code-block">
+                <i class="fas fa-qrcode"></i>
+                <p class="code-value">MT3DMLK</p>
+                <p class="code-label">Votre code client</p>
+            </div>
+
+            <div class="notification-block">
+                <p>Activer les notifications</p>
+                <small>Recevez des alertes pour vos commandes en temps réel</small>
+                <button class="activate-btn" onclick="toggleNotifications(this)">
+                    <i class="fas fa-bell"></i> Activer
+                </button>
+            </div>
+
+            <div class="action-buttons-dashboard">
+                <a href="new_order.html" class="new-order-link"> 
+                    <button class="new-order-btn active-command" id="newOrderBtn">
+                        <i class="fas fa-shopping-cart"></i> Nouvelle commande
+                    </button>
+                </a>
+                <button class="my-orders-btn" id="myOrdersBtn">
+                    <i class="fas fa-box"></i> Mes commandes
+                </button>
+            </div>
+
+            <div class="recent-orders-section hidden" id="ordersSection"> 
+                <h3>Commandes récentes</h3>
+                
+                <div class="orders-list" id="ordersList">
+                    </div>
+
+                <div class="total-summary">
+                    <p>Total global: <span id="globalTotal">...</span></p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer-links">
+            <a href="#">À propos (FAQ)</a> | 
+            <a href="#">Comment ça marche</a> | 
+            <a href="#">Contact</a>
+            <p>© 2025 WeBuy. Tous droits réservés.</p>
+        </footer>
+    </div>
+    <script src="script.1.js"></script>
+</body>
+</html>

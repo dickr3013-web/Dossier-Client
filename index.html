@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeBuy - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo">
+                    <img src="images/Photos/Group 5.png" alt="Logo" class="logo-img">
+                </div>
+        </a>
+        <nav class="nav-buttons">
+            <a href="login.html" class="btn-login">Connexion</a>
+            <a href="register.html" class="btn-register">S'inscrire</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Achetez ensemble,<br><span>Payez moins.</span></h1>
+            <p>Avec <span class="highlight-webuy">WeBuy</span>, commandez directement vos produits en Chine a prix d'usine grae aux commandes groupees</p>
+            <a href="register.html" class="cta-button">Commander maintenant</a>
+        </section>
+
+        <h2 class="section-title">Nos avantages</h2>
+        <div class="advantages-grid">
+            <div class="advantage-item">
+                <img src="images/Photos/Buy.png" alt="Achat direct">
+                <h3 class="advantage-title">Achat direct en Chine</h3>
+                <p class="advantage-text">Accedez aux prix d'usine sans intermediaire.</p>
+            </div>
+            <div class="advantage-item">
+                <img src="images/Photos/Lowest Price.png" alt="Prix groupes">
+                <h3 class="advantage-title">Prix groupees avantageux</h3>
+                <p class="advantage-text">Mutualisez vos achats et reduisez les couts.</p>
+            </div>
+            <div class="advantage-item">
+                <img src="images/Photos/Easy.png" alt="Paiement">
+                <h3 class="advantage-title">Paiement en 2 etapes</h3>
+                <p class="advantage-text">Prix Chine a la commande, transport a la reception.</p>
+            </div>
+            <div class="advantage-item">
+                <img src="images/Photos/Guarantee.png" alt="Garantie">
+                <h3 class="advantage-title">Garantie & suivi WeBuy</h3>
+                <p class="advantage-text">Controle qualite et suivi jusqu'a la livraison.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Comment ca marche ?</h2>
+        <div class="how-it-works-grid">
+            <div class="step-item">
+                <img src="images/Photos/1 1.png" alt="Selection">
+                <h4 class="step-title">Selectionnez vos produits</h4>
+                <p class="step-text">Utilisez le code produit ou le catalogue en ligne.</p>
+            </div>
+            <div class="step-item">
+                <img src="images/Photos/2.png" alt="Commande">
+                <h4 class="step-title">Passez votre commande</h4>
+                <p class="step-text">Validez et payez le tarif Chine.</p>
+            </div>
+            <div class="step-item">
+                <img src="images/Photos/3.png" alt="Reception">
+                <h4 class="step-title">Recevez vos articles</h4>
+                <p class="step-text">Expedition depuis la Chine, livraison au Cameroun.</p>
+            </div>
+        </div>
+
+        <div class="ready-section">
+            <h3 class="ready-title">Pret a commencer ?</h3>
+            <p class="ready-text">
+                Depuis 14 ans, nous aidons les particuliers a acheter directement en Chine sans stress.
+                Des milliers d'utilisateurs font deja confiance a WeBuy. Pourquoi pas vous ?
+            </p>
+            <a href="register.html" class="ready-cta-btn">S'inscrire gratuitement</a>
+        </div>
+        </main>
+
+    <footer class="footer-note">
+        <p>A propos (FAQ) | Comment ca  marche | Contact</p>
+        <p style="margin-top:5px; font-size: 0.7em;">&copy; 2025 WeBuy</p>
+    </footer>
+    <div id="alert-container" style="max-width: 900px; margin: 20px auto; padding: 0 20px;"></div>
+
+<script>
+    // Vérifier si "logout=success" est présent dans l'URL
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.get('logout') === 'success') {
+        const container = document.getElementById('alert-container');
+        
+        // Création de l'élément d'alerte avec vos classes CSS (style.1.css)
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success fade-in';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle"></i>
+            <span>Vous avez été déconnecté avec succès. À bientôt !</span>
+        `;
+        
+        container.appendChild(alertDiv);
+
+        // Nettoyer l'URL (enlève le ?logout=success sans recharger la page)
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        // Faire disparaître l'alerte après 4 secondes
+        setTimeout(() => {
+            alertDiv.style.transition = "opacity 0.5s ease";
+            alertDiv.style.opacity = "0";
+            setTimeout(() => alertDiv.remove(), 500);
+        }, 4000);
+    }
+</script>
+  <script src="script.js"></script>
+    </body>
+</html>

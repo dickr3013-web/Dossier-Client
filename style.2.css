@@ -1,0 +1,152 @@
+/* style.2.css */
+
+/* Définition de la couleur principale orange de WeBuy */
+.primary-orange {
+    background-color: #ff6600; /* Orange principal */
+}
+
+.primary-orange:hover {
+    background-color: #e65c00; /* Orange un peu plus foncé au survol */
+}
+
+/* Styles pour les conteneurs de cartes */
+.card-container {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Styles pour les options de transport */
+.transport-option {
+    /* Style par défaut pour les boutons de transport */
+    background-color: white;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+logo img {
+    width: 100px;  /* Largeur de l'image */
+    height: 30px;  /* Hauteur de l'image */
+}
+
+.transport-option.selected {
+    /* Style pour l'option sélectionnée */
+    border-color: #ff6600;
+    background-color: #fff8f0; /* Fond très léger */
+    color: #ff6600;
+    box-shadow: 0 0 5px rgba(255, 102, 0, 0.2);
+}
+
+.transport-option.selected .text-xs {
+    color: #ff6600 !important;
+}
+
+/* Styles d'inputs légers et clairs */
+.input-light {
+    border: 1px solid #ccc;
+    background-color: #fff;
+    color: #333;
+}
+
+/* Pour le récapitulatif des articles sélectionnés */
+.article-recap-card {
+    border: 1px solid #eee;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    background-color: #fcfcfc;
+}
+
+.article-recap-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-right: 15px;
+    border-radius: 4px;
+}
+/* Définition des couleurs de base (si non déjà définies par Tailwind) */
+:root {
+    --color-primary-orange: #f97316; /* Tailwind orange-500 */
+    --color-light-orange: #fff7ed;   /* Tailwind orange-50 */
+    --color-gray-border: #d1d5db;    /* Tailwind gray-300 */
+    --color-gray-text: #4b5563;      /* Tailwind gray-700 */
+}
+
+/* Style de base pour les champs de saisie (input-payment) */
+.input-payment {
+    /* Styles généraux */
+    width: 100%;
+    padding: 12px 16px; /* py-3 px-4 */
+    border-radius: 8px; /* rounded-lg */
+    border: 1px solid var(--color-gray-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-payment:focus {
+    outline: none;
+    border-color: var(--color-primary-orange);
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.5); /* focus:ring-2 focus:ring-orange-500 */
+}
+
+/* --- Styles pour la Section Paiement --- */
+:root {
+    --color-primary-orange: #f97316; /* Tailwind orange-500 */
+    --color-light-orange: #fff7ed;   /* Tailwind orange-50 */
+    --color-gray-border: #d1d5db;    /* Tailwind gray-300 */
+    --color-gray-text: #4b5563;      /* Tailwind gray-700 */
+}
+
+/* 1. Style des champs de saisie */
+.input-payment {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--color-gray-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-payment:focus {
+    outline: none;
+    border-color: var(--color-primary-orange);
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.5); 
+}
+
+/* 2. Style de base des boutons d'options de paiement (Orange/MTN) */
+.payment-option-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    background-color: white;
+    color: var(--color-gray-text);
+    border: 1px solid var(--color-gray-border);
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+/* Style pour l'option de paiement SÉLECTIONNÉE (utilise data-mode pour le JS) */
+.payment-option-btn.selected {
+    border-color: var(--color-primary-orange); 
+    color: var(--color-primary-orange);
+    background-color: var(--color-light-orange); 
+    box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.2);
+}
+
+/* Images dans les boutons */
+.payment-option-btn img {
+    object-fit: contain; 
+    border-radius: 4px; /* Pour l'image MTN */
+}
+
+/* 3. Style du bouton "PAYER MAINTENANT" */
+.primary-orange {
+    background-color: var(--color-primary-orange);
+}
+
+.primary-orange:hover:not(:disabled) {
+    background-color: #ea580c; 
+}
+
+/* Style quand le bouton est désactivé (désactivé par défaut, activé par le JS) */
+.pay-now-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -1,0 +1,769 @@
+======================================================================
+
+   STYLES GÉNÉRAUX ET BASE
+
+   ====================================================================== */
+
+body {
+
+    font-family: 'Arial', sans-serif;
+
+    margin: 0;
+
+    padding: 0;
+
+    background-color: #f4f4f4; 
+
+    color: #333;
+
+    line-height: 1.6;
+
+}
+
+
+
+.container {
+
+    max-width: 800px; 
+
+    margin: 20px auto;
+
+    padding: 25px;
+
+    background-color: #fff;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    border-radius: 8px;
+
+}
+
+
+
+/* ======================================================================
+
+   HEADER ET NAVIGATION
+
+   ====================================================================== */
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 10px 20px;
+
+    background-color: #fff;
+
+    border-bottom: 1px solid #eee;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+}
+
+
+
+.logo-and-name {
+
+    /* Garde le conteneur du logo/nom compatible avec d'autres pages */
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    flex-grow: 1;
+
+    max-width: 70%;
+
+}
+
+
+
+.logo-img {
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.user-info-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    flex-shrink: 0; 
+
+}
+
+
+
+.username {
+
+    font-weight: bold;
+
+    color: #555;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    min-width: 0;
+
+}
+
+
+
+/* Icône Settings (Roulette) */
+
+.btn-icon-settings {
+
+    font-size: 20px;
+
+    color: #555;
+
+    text-decoration: none;
+
+    padding: 5px;
+
+    line-height: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    height: 30px;
+
+    width: 30px;
+
+    border-radius: 50%;
+
+    transition: background-color 0.3s, color 0.3s;
+
+    flex-shrink: 0; 
+
+}
+
+
+
+.btn-icon-settings:hover {
+
+    background-color: #f0f0f0;
+
+}
+
+
+
+/* Style spécifique pour indiquer que la page Settings est active (couleur orange) */
+
+.btn-icon-settings.active {
+
+    color: #ff8c00;
+
+    background-color: #fff2e6;
+
+}
+
+
+
+/* Bouton Déconnexion */
+
+.btn-deconnexion {
+
+    padding: 8px 15px;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    cursor: pointer;
+
+    background-color: #ff8c00; 
+
+    color: white;
+
+    border: none;
+
+    transition: background-color 0.3s;
+
+    flex-shrink: 0; 
+
+}
+
+
+
+.btn-deconnexion:hover {
+
+    background-color: #e57c00;
+
+}
+
+
+
+/* ======================================================================
+
+   PARAMÈTRES DU COMPTE (SETTINGS)
+
+   ====================================================================== */
+
+
+
+.back-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #007bff;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    margin-bottom: 25px;
+
+    font-size: 16px;
+
+    transition: color 0.2s;
+
+}
+
+
+
+.back-link:hover {
+
+    color: #0056b3;
+
+}
+
+
+
+.settings-title {
+
+    font-size: 28px;
+
+    color: #333;
+
+    margin-top: 0;
+
+    margin-bottom: 5px;
+
+}
+
+
+
+.settings-subtitle {
+
+    font-size: 16px;
+
+    color: #6c757d;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+/* Structure du formulaire */
+
+.settings-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px; /* Espace entre les fieldsets */
+
+}
+
+
+
+.form-section {
+
+    border: none;
+
+    padding: 0;
+
+    margin: 0;
+
+    display: flex;
+
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne */
+
+    gap: 20px; /* Espace entre les input-group dans une section */
+
+}
+
+
+
+.section-title {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    color: #ff8c00;
+
+    margin-bottom: 15px;
+
+    width: 100%;
+
+    border-bottom: 2px solid #ff8c00;
+
+    padding-bottom: 5px;
+
+}
+
+
+
+.input-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex-basis: calc(50% - 10px); /* Base pour deux colonnes avec 20px d'espace */
+
+    min-width: 250px; /* Assurer une taille minimale */
+
+    flex-grow: 1; /* Permet aux colonnes de prendre de l'espace */
+
+}
+
+
+
+.input-group label {
+
+    font-weight: bold;
+
+    color: #555;
+
+    margin-bottom: 5px;
+
+    font-size: 14px;
+
+}
+
+
+
+/* Style des champs d'entrée avec icône */
+
+.input-field-box {
+
+    display: flex;
+
+    align-items: center;
+
+    border: 1px solid #ced4da;
+
+    border-radius: 5px;
+
+    padding: 8px 12px;
+
+    background-color: #f8f9fa; /* Fond légèrement grisé pour les champs */
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+}
+
+
+
+.input-field-box.editable {
+
+    background-color: white;
+
+    border-color: #ced4da;
+
+}
+
+
+
+.input-field-box.editable:focus-within {
+
+    border-color: #ff8c00;
+
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.25);
+
+}
+
+
+
+.input-field-box .icon {
+
+    font-size: 18px;
+
+    color: #ff8c00;
+
+    margin-right: 10px;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.input-field-box input {
+
+    border: none;
+
+    outline: none;
+
+    padding: 0;
+
+    font-size: 16px;
+
+    color: #333;
+
+    width: 100%;
+
+    background-color: transparent;
+
+}
+
+
+
+/* Champs non modifiables */
+
+.input-field-box.fixed {
+
+    background-color: #e9ecef;
+
+    border-color: #ced4da;
+
+}
+
+.input-field-box.fixed input {
+
+    color: #6c757d;
+
+    cursor: default;
+
+}
+
+
+
+.hint {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: #888;
+
+    margin-top: 5px;
+
+}
+
+
+
+/* Actions du formulaire (Bas de page) */
+
+.form-actions {
+
+    display: flex;
+
+    justify-content: flex-end; /* Aligner à droite */
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+    width: 100%;
+
+}
+
+
+
+.btn-cancel-action {
+
+    /* Bouton Annuler */
+
+    background-color: transparent;
+
+    border: 1px solid #ced4da;
+
+    color: #6c757d;
+
+    padding: 10px 20px;
+
+    font-weight: normal;
+
+    text-decoration: none;
+
+    transition: background-color 0.3s;
+
+    font-size: 16px;
+
+}
+
+.btn-cancel-action:hover {
+
+    background-color: #f8f9fa;
+
+}
+
+
+
+.save-btn {
+
+    /* Bouton Sauvegarder (btn-cta est déjà orange) */
+
+    background-color: #ff8c00;
+
+    color: white;
+
+    padding: 10px 20px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+}
+
+.save-btn:hover {
+
+    background-color: #e57c00;
+
+}
+
+
+
+
+
+/* ======================================================================
+
+   ALERTS (Messages de succès/erreur)
+
+   ====================================================================== */
+
+.alert {
+
+    padding: 10px 15px;
+
+    margin-bottom: 20px;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    border: 1px solid transparent;
+
+}
+
+
+
+.alert.success {
+
+    background-color: #d4edda;
+
+    color: #155724;
+
+    border-color: #c3e6cb;
+
+}
+
+
+
+.alert.error {
+
+    background-color: #f8d7da;
+
+    color: #721c24;
+
+    border-color: #f5c6cb;
+
+}
+
+
+
+
+
+/* ======================================================================
+
+   FOOTER (Générique)
+
+   ====================================================================== */
+
+.footer {
+
+    text-align: center;
+
+    padding: 20px;
+
+    margin-top: 50px;
+
+    border-top: 1px solid #eee;
+
+    font-size: 12px;
+
+    color: #6c757d;
+
+}
+
+
+
+.footer a {
+
+    color: #6c757d;
+
+    text-decoration: none;
+
+    margin: 0 5px;
+
+}
+
+
+
+.footer a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+
+
+/* ======================================================================
+
+   RESPONSIVENESS (Mobile) - Écrans < 600px
+
+   ====================================================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+
+        margin: 10px;
+
+        padding: 15px;
+
+    }
+
+
+
+    /* Header pour mobile (rendu compact) */
+
+    .header {
+
+        padding: 10px 10px; 
+
+    }
+
+    .user-info-actions {
+
+        gap: 5px; 
+
+    }
+
+    .username {
+
+        display: none; /* Le nom complet est masqué sur mobile pour gagner de la place */
+
+    }
+
+    .btn-deconnexion {
+
+        padding: 6px 8px; 
+
+        font-size: 12px;
+
+        gap: 3px;
+
+    }
+
+    
+
+    /* PARAMÈTRES DU COMPTE Mobile */
+
+    .settings-title {
+
+        font-size: 24px;
+
+    }
+
+    .settings-subtitle {
+
+        font-size: 14px;
+
+        margin-bottom: 20px;
+
+    }
+
+    
+
+    /* Les groupes d'entrée passent à une seule colonne */
+
+    .form-section {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+    
+
+    .input-group {
+
+        flex-basis: 100%; 
+
+        min-width: auto;
+
+    }
+
+
+
+    /* Actions Annuler / Sauvegarder côte à côte */
+
+    .form-actions {
+
+        flex-direction: row;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+    }
+
+    
+
+    .btn-cancel-action,
+
+    .save-btn {
+
+        flex-grow: 1; /* Prend la même largeur */
+
+        padding: 12px 10px;
+
+        text-align: center;
+
+    }
+
+}
