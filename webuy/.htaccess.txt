@@ -1,0 +1,28 @@
+RewriteEngine On
+
+# Rediriger www vers non-www (optionnel)
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# Empêcher l'accès direct aux fichiers .php (optionnel)
+# RewriteRule ^php/ - [F,L,NC]
+
+# Autoriser l'accès aux fichiers CSS, JS et images
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Protéger les fichiers de configuration
+<FilesMatch "^\.">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Rediriger les erreurs 404
+ErrorDocument 404 /404.html
+
+# Compression GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>

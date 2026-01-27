@@ -1,0 +1,13 @@
+{
+  "name": "webuy",
+  "version": "1.0.0",
+  "description": "Plateforme e-commerce WeBuy",
+  "main": "index.html",
+  "scripts": {
+    "dev": "php -S localhost:8000",
+    "build": "echo 'Build process would minify and bundle assets here'",
+    "test": "echo 'No tests specified'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

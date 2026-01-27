@@ -1,0 +1,2 @@
+file_uploads = On
+session.save_path = "/chemin/vers/webuy/_sessions"

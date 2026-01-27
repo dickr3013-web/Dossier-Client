@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeBuy - Accueil</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#f37021">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WeBuy">
+    <link rel="apple-touch-icon" href="/images/icons/client-192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/icons/client-192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo">
+                <img src="images/Photos/Group 5.png" alt="Logo WeBuy" class="logo-img">
+            </div>
+        </a>
+        <nav class="nav-buttons">
+            <a href="login.html" class="btn-login">Connexion</a>
+            <a href="register.html" class="btn-register">S'inscrire</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Achetez ensemble,<br><span>Payez moins.</span></h1>
+            <p>Avec <span class="highlight-webuy">WeBuy</span>, commandez directement vos produits en Chine à prix d'usine grâce aux commandes groupées</p>
+            <a href="register.html" class="cta-button">Commander maintenant</a>
+        </section>
+
+        <h2 class="section-title">Nos avantages</h2>
+        <div class="advantages-grid">
+            <div class="advantage-item">
+                <img src="images/Photos/Buy.png" alt="Achat direct">
+                <h3 class="advantage-title">Achat direct en Chine</h3>
+                <p class="advantage-text">Accédez aux prix d'usine sans intermédiaire.</p>
+            </div>
+            <div class="advantage-item">
+                <img src="images/Photos/Lowest Price.png" alt="Prix groupés">
+                <h3 class="advantage-title">Prix groupés avantageux</h3>
+                <p class="advantage-text">Mutualisez vos achats et réduisez les coûts.</p>
+            </div>
+            <div class="advantage-item">
+                <img src="images/Photos/Easy.png" alt="Paiement">
+                <h3 class="advantage-title">Paiement en 2 étapes</h3>
+                <p class="advantage-text">Prix Chine à la commande, transport à la réception.</p>
+            </div>
+            <div class="advantage-item">
+                <img src="images/Photos/Guarantee.png" alt="Garantie">
+                <h3 class="advantage-title">Garantie & suivi WeBuy</h3>
+                <p class="advantage-text">Contrôle qualité et suivi jusqu'à la livraison.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Comment ça marche ?</h2>
+        <div class="how-it-works-grid">
+            <div class="step-item">
+                <img src="images/Photos/1 1.png" alt="Sélection">
+                <h4 class="step-title">Sélectionnez vos produits</h4>
+                <p class="step-text">Utilisez le code produit ou le catalogue en ligne.</p>
+            </div>
+            <div class="step-item">
+                <img src="images/Photos/2.png" alt="Commande">
+                <h4 class="step-title">Passez votre commande</h4>
+                <p class="step-text">Validez et payez le tarif Chine.</p>
+            </div>
+            <div class="step-item">
+                <img src="images/Photos/3.png" alt="Réception">
+                <h4 class="step-title">Recevez vos articles</h4>
+                <p class="step-text">Expédition depuis la Chine, livraison au Cameroun.</p>
+            </div>
+        </div>
+
+        <div class="ready-section">
+            <h3 class="ready-title">Prêt à commencer ?</h3>
+            <p class="ready-text">
+                Depuis 14 ans, nous aidons les particuliers à acheter directement en Chine sans stress.
+                Des milliers d'utilisateurs font déjà confiance à WeBuy. Pourquoi pas vous ?
+            </p>
+            <a href="register.html" class="ready-cta-btn">S'inscrire gratuitement</a>
+        </div>
+    </main>
+
+    <footer class="footer-note">
+        <p>A propos | FAQ | Comment ça marche | Contact</p>
+        <p style="margin-top:5px; font-size: 0.7em;">&copy; 2025 WeBuy</p>
+    </footer>
+    
+    <div id="alert-container" style="max-width: 900px; margin: 20px auto; padding: 0 20px;"></div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        // Gestion des alertes (déconnexion réussie)
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            if (urlParams.get('logout') === 'success') {
+                const container = document.getElementById('alert-container');
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success fade-in';
+                alertDiv.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>Vous avez été déconnecté avec succès. À bientôt !</span>
+                `;
+                
+                container.appendChild(alertDiv);
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                setTimeout(() => {
+                    alertDiv.style.transition = "opacity 0.5s ease";
+                    alertDiv.style.opacity = "0";
+                    setTimeout(() => alertDiv.remove(), 500);
+                }, 4000);
+            }
+        });
+        
+        // Enregistrement du Service Worker pour PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js').then(
+                    function(registration) {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    },
+                    function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    }
+                );
+            });
+        }
+    </script>
+</body>
+</html>

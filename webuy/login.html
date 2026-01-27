@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeBuy - Connexion</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#f37021">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WeBuy">
+    <link rel="apple-touch-icon" href="/images/icons/client-192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/icons/client-192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Split layout styles */
+        .split-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        .left-panel {
+            flex: 1;
+            background-image: url('images/Photos/login-bg.jpg'); /* Remplacez par votre image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .left-content {
+            color: white;
+            max-width: 500px;
+            margin-bottom: 50px;
+        }
+        
+        .left-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .left-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .right-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: white;
+            overflow-y: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                min-height: 40vh;
+                padding: 20px;
+            }
+            
+            .left-content {
+                margin-bottom: 20px;
+            }
+            
+            .left-content h1 {
+                font-size: 2rem;
+            }
+            
+            .right-panel {
+                min-height: 60vh;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .left-panel {
+                min-height: 30vh;
+            }
+            
+            .right-panel {
+                min-height: 70vh;
+            }
+            
+            .left-content h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="split-layout">
+        <!-- Left Panel with Background Image -->
+        <div class="left-panel">
+            <div class="logo-container">
+                <a href="index.html" class="logo">
+                    <img src="images/Photos/Group 5.png" alt="Logo WeBuy" class="logo-img">
+                </a>
+            </div>
+            
+            <div class="left-content">
+                <h1>Rejoignez WeBuy</h1>
+                <p>Connectez-vous pour accéder à votre compte et profiter de toutes les fonctionnalités de notre plateforme d'achat groupé.</p>
+            </div>
+        </div>
+        
+        <!-- Right Panel with Form -->
+        <div class="right-panel">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Connexion</h2>
+                        <p>Accédez à votre compte WeBuy</p>
+                        
+                        <!-- Message de succès d'inscription -->
+                        <div id="registration-success" style="display:none; background: #f0fdf4; color: #16a34a; padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-top: 10px; border: 1px solid #bbf7d0;">
+                            <i class="fas fa-check-circle"></i> Inscription réussie ! Vous pouvez maintenant vous connecter.
+                        </div>
+                    </div>
+                    
+                    <form id="login-form" onsubmit="return false">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" name="email" id="email" placeholder="votre@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" name="password" id="password" placeholder="Votre mot de passe" required>
+                                <i class="fa-solid fa-eye password-toggle" title="Afficher le mot de passe"></i>
+                            </div>
+                        </div>
+
+                        <div id="login-message" class="message-box"></div>
+
+                        <button type="submit" class="btn-submit">
+                            <span class="btn-text">Se connecter</span>
+                            <span class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Connexion...
+                            </span>
+                        </button>
+
+                        <div class="auth-footer">
+                            <p>Pas encore de compte ? <a href="register.html">S'inscrire</a></p>
+                        </div>
+
+                        <div class="terms">
+                            En vous connectant, vous acceptez les <a href="#">conditions d'utilisation</a>.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load auth.js -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js').then(
+                    function(registration) {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    },
+                    function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    }
+                );
+            });
+        }
+        
+        // Afficher le message de succès d'inscription
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('reg') === 'success') {
+                const successDiv = document.getElementById('registration-success');
+                if (successDiv) {
+                    successDiv.style.display = 'block';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

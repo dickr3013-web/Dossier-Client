@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeBuy - Créer un compte</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#f37021">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WeBuy">
+    <link rel="apple-touch-icon" href="/images/icons/client-192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/icons/client-192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Split layout styles */
+        .split-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        .left-panel {
+            flex: 1;
+            background-image: url('images/Photos/register-bg.jpg'); /* Remplacez par votre image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .left-content {
+            color: white;
+            max-width: 500px;
+            margin-bottom: 50px;
+        }
+        
+        .left-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .left-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefits-list i {
+            color: #ffcc00;
+            font-size: 1.2rem;
+        }
+        
+        .right-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: white;
+            overflow-y: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                min-height: 40vh;
+                padding: 20px;
+            }
+            
+            .left-content {
+                margin-bottom: 20px;
+            }
+            
+            .left-content h1 {
+                font-size: 2rem;
+            }
+            
+            .right-panel {
+                min-height: 60vh;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .left-panel {
+                min-height: 30vh;
+            }
+            
+            .right-panel {
+                min-height: 70vh;
+            }
+            
+            .left-content h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="split-layout">
+        <!-- Left Panel with Background Image -->
+        <div class="left-panel">
+            <div class="logo-container">
+                <a href="index.html" class="logo">
+                    <img src="images/Photos/Group 5.png" alt="Logo WeBuy" class="logo-img">
+                </a>
+            </div>
+            
+            <div class="left-content">
+                <h1>Commencez votre aventure</h1>
+                <p>Rejoignez la communauté WeBuy et profitez de nombreux avantages :</p>
+                
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check-circle"></i> Économisez jusqu'à 50% sur vos achats</li>
+                    <li><i class="fas fa-check-circle"></i> Accès à des produits exclusifs</li>
+                    <li><i class="fas fa-check-circle"></i> Livraison rapide et sécurisée</li>
+                    <li><i class="fas fa-check-circle"></i> Support client 24/7</li>
+                    <li><i class="fas fa-check-circle"></i> Programme de parrainage rémunérateur</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Right Panel with Form -->
+        <div class="right-panel">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Inscription</h2>
+                        <p>Créez votre compte WeBuy</p>
+                        <div id="referral-badge" style="display:none; background: #fff5f0; color: #f37021; padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-top: 10px; border: 1px dashed #f37021;">
+                            <i class="fa-solid fa-gift"></i> Vous bénéficiez d'une invitation !
+                        </div>
+                    </div>
+                    
+                    <form id="register-form" onsubmit="return false">
+                        <!-- Champ caché pour le parrainage -->
+                        <input type="hidden" name="referred_by" id="referred_by_input">
+
+                        <div class="form-group">
+                            <label for="reg-fullname">Nom complet</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user input-icon"></i>
+                                <input type="text" name="fullname" id="reg-fullname" placeholder="Ex: Jean Douala" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" name="email" id="reg-email" placeholder="votre@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-phone">Téléphone (WhatsApp)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone input-icon"></i>
+                                <input type="tel" name="phone" id="reg-phone" placeholder="Ex: 690000000" required>
+                                <span id="operator-badge" style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; font-weight: bold; padding: 2px 6px; border-radius: 3px;"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">Ville</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-location-dot input-icon"></i>
+                                <select name="city" id="city" required class="select-field">
+                                    <option value="">Chargement des villes...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-password">
+                                Mot de passe 
+                                <span class="tooltip-icon" title="8 caractères minimum, 1 majuscule, 1 chiffre, 1 symbole">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" name="password" id="reg-password" placeholder="Créez un mot de passe sécurisé" required>
+                                <i class="fa-solid fa-eye password-toggle" title="Afficher le mot de passe"></i>
+                            </div>
+                            <div id="password-strength" style="margin-top: 8px; font-size: 0.8rem;"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Confirmer le mot de passe</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" name="confirm_password" id="reg-confirm-password" placeholder="Confirmez votre mot de passe" required>
+                                <i class="fa-solid fa-eye password-toggle" title="Afficher le mot de passe"></i>
+                            </div>
+                            <div id="password-match" style="margin-top: 8px; font-size: 0.8rem;"></div>
+                        </div>
+
+                        <div id="register-message" class="message-box"></div>
+
+                        <button type="submit" class="btn-submit">
+                            <span class="btn-text">Créer mon compte</span>
+                            <span class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Création...
+                            </span>
+                        </button>
+
+                        <div class="auth-footer">
+                            <p>Déjà un compte ? <a href="login.html">Se connecter</a></p>
+                        </div>
+
+                        <div class="terms">
+                            En créant votre compte, vous acceptez les <a href="#">conditions d'utilisation</a> et la politique de confidentialité.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load auth.js -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js').then(
+                    function(registration) {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    },
+                    function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    }
+                );
+            });
+        }
+        
+        // Gérer le code de parrainage
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref');
+            
+            if (refCode) {
+                const refInput = document.getElementById('referred_by_input');
+                const refBadge = document.getElementById('referral-badge');
+                
+                if (refInput) {
+                    refInput.value = refCode.toUpperCase();
+                    if (refBadge) {
+                        refBadge.style.display = 'block';
+                        refBadge.innerHTML = `<i class="fa-solid fa-gift"></i> Vous bénéficiez d'une invitation (Code: ${refCode.toUpperCase()})`;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
